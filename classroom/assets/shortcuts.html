@@ -1,0 +1,22 @@
+<!doctype html>
+<html><body><script>
+// Streamlit's same-origin component iframe installs one listener on its parent.
+// Native buttons remain the source of truth, including their disabled state.
+try {
+  const host = window.parent;
+  const doc = host.document;
+  if (host.classroomKeyHandler) doc.removeEventListener('keydown', host.classroomKeyHandler);
+  host.classroomKeyHandler = (event) => {
+    if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const target = event.target;
+    if (target?.closest('input,textarea,select,[contenteditable="true"],[role="textbox"],[role="combobox"],[role="listbox"],[role="dialog"]')) return;
+    if (event.code === 'Space' && target?.closest('button,[role="button"]')) return;
+    const action = event.code === 'Space' ? 'Next Question' : ({r:'Pick Another Student',h:'Show Next Hint'})[event.key.toLowerCase()];
+    if (!action) return;
+    const button = Array.from(doc.querySelectorAll('button')).find(button =>
+      button.textContent.trim() === action && !button.disabled && button.getClientRects().length);
+    if (button) { event.preventDefault(); button.click(); }
+  };
+  doc.addEventListener('keydown', host.classroomKeyHandler);
+} catch (_) { /* Keyboard access depends on the browser's iframe policy. */ }
+</script></body></html>

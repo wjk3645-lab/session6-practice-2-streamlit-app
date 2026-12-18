@@ -1,0 +1,222 @@
+[
+  {
+    "question": "What is the purpose of an `__init__.py` file in a Python package?",
+    "difficulty": "Easy",
+    "hints": [
+      "Think about what Python needs in order to recognize a directory as a package.",
+      "Beyond marking the directory, what can the file define for users of the package?"
+    ],
+    "suggested_answers": [
+      "It marks the directory as a package so it can be imported, and it can define the package's public interface—for example by importing selected names and setting `__all__`. Keeping it small and free of heavy work keeps imports fast and predictable."
+    ]
+  },
+  {
+    "question": "What is the difference between a module, a package, and a subpackage?",
+    "difficulty": "Easy",
+    "hints": [
+      "Count how many files and directories are involved in each.",
+      "Compare `dense.py`, `layers/`, and `simple_nn_utseus/layers/`."
+    ],
+    "suggested_answers": [
+      "A module is a single `.py` file such as `dense.py`. A package is a directory containing `__init__.py`, such as `simple_nn_utseus/`. A subpackage is a package nested inside another package, such as `simple_nn_utseus/layers/`. Imports follow the same dotted path: `simple_nn_utseus.layers.dense`."
+    ]
+  },
+  {
+    "question": "Why transform a single `my_code_nn.py` script into a package instead of leaving it as one file?",
+    "difficulty": "Easy",
+    "hints": [
+      "Consider finding code, testing pieces in isolation, and reusing parts.",
+      "What changes for a user who only wants the `Dense` layer?"
+    ],
+    "suggested_answers": [
+      "Splitting into subpackages separates concerns (data, layers, losses, training), makes each piece easier to locate and test in isolation, and lets users import only what they need. It also enables installation via pip, versioning, and clear public/private boundaries."
+    ]
+  },
+  {
+    "question": "What does `__all__` control, and what does it not control?",
+    "difficulty": "Easy",
+    "hints": [
+      "It affects `from package import *` specifically.",
+      "Does it stop someone from importing a name explicitly?"
+    ],
+    "suggested_answers": [
+      "`__all__` defines the names imported by `from package import *` and documents the public API. It does not prevent explicit imports like `from simple_nn_utseus.layers import _utils`; the underscore convention signals privacy, but Python does not enforce it."
+    ]
+  },
+  {
+    "question": "What does `pip install -e .` do, and why is it useful during development?",
+    "difficulty": "Easy",
+    "hints": [
+      "The `-e` stands for editable.",
+      "What happens to your source edits after installation?"
+    ],
+    "suggested_answers": [
+      "It installs the package in editable mode, linking to the source directory instead of copying files. Code edits take effect immediately without reinstalling, which is convenient while developing. For normal users, a regular `pip install` copies the built package."
+    ]
+  },
+  {
+    "question": "Why do files such as `_preprocessing.py` and `_utils.py` start with an underscore?",
+    "difficulty": "Easy",
+    "hints": [
+      "What does Python convention say about leading underscores?",
+      "Should users depend on these modules?"
+    ],
+    "suggested_answers": [
+      "The leading underscore marks them as internal implementation details, so users know they are not part of the public API and may change without notice. Python does not block importing them, so the convention is supported by keeping them out of `__all__` and out of docs."
+    ]
+  },
+  {
+    "question": "Why does the tutorial use `pyproject.toml` instead of `setup.py`?",
+    "difficulty": "Medium",
+    "hints": [
+      "Which file is the modern standard (PEP 517/518/621)?",
+      "Where do metadata and build configuration live in each approach?"
+    ],
+    "suggested_answers": [
+      "`pyproject.toml` is the modern standard for declaring build requirements, project metadata, dependencies, and tool configuration in one declarative file. `setup.py` executes arbitrary code at build time and is discouraged for new projects. `pyproject.toml` works with modern build backends such as setuptools."
+    ]
+  },
+  {
+    "question": "Why does the top-level `__init__.py` re-export names like `Dense` and `load_mnist_from_csv`?",
+    "difficulty": "Medium",
+    "hints": [
+      "Compare the import path users would write with and without re-export.",
+      "What makes an API convenient and stable?"
+    ],
+    "suggested_answers": [
+      "Re-exporting lets users write `from simple_nn_utseus import Dense` instead of `from simple_nn_utseus.layers.dense import Dense`. It presents a stable, convenient top-level API and hides internal module layout, so refactoring modules does not break users."
+    ]
+  },
+  {
+    "question": "Why should you be careful about putting heavy work or side effects in `__init__.py`?",
+    "difficulty": "Medium",
+    "hints": [
+      "When does `__init__.py` execute?",
+      "What happens if importing a subpackage triggers training or file I/O?"
+    ],
+    "suggested_answers": [
+      "`__init__.py` runs whenever the package or one of its subpackages is imported. Heavy computation, file I/O, or printing there slows every import and can cause surprising side effects. Keep it to light imports and API definitions."
+    ]
+  },
+  {
+    "question": "Why does the tutorial keep tests in a separate `tests/` directory instead of inside the package?",
+    "difficulty": "Easy",
+    "hints": [
+      "Should end users receive test code in the installed package?",
+      "What does separation do for packaging and discovery?"
+    ],
+    "suggested_answers": [
+      "Tests are development tools, not part of the runtime API, so keeping them outside avoids shipping test code to users and keeps the package focused. pytest can still discover `tests/test_*.py`, and `tests/__init__.py` marks the directory as importable when needed."
+    ]
+  },
+  {
+    "question": "What files does `python -m build` create, and what is each one for?",
+    "difficulty": "Medium",
+    "hints": [
+      "Look in the `dist/` directory.",
+      "One is for source, one is for installation."
+    ],
+    "suggested_answers": [
+      "It creates a source distribution (`.tar.gz`) containing the source and build metadata, and a wheel (`.whl`) containing the built, installable package. The wheel installs faster because it does not need to be built on the target machine."
+    ]
+  },
+  {
+    "question": "Why is uploading to TestPyPI recommended before the real PyPI?",
+    "difficulty": "Easy",
+    "hints": [
+      "TestPyPI is a separate instance.",
+      "Which mistakes are cheap to catch there?"
+    ],
+    "suggested_answers": [
+      "TestPyPI lets you verify the build, metadata, README rendering, and installation with `pip install --index-url https://test.pypi.org/simple/ ...` without publishing to the real index. Mistakes are cheap to fix there, whereas a bad release on PyPI is visible to everyone and cannot be fully deleted."
+    ]
+  },
+  {
+    "question": "What is the difference between a wheel and a source distribution?",
+    "difficulty": "Medium",
+    "hints": [
+      "Which one is already built?",
+      "Which one needs a build step during installation?"
+    ],
+    "suggested_answers": [
+      "A wheel (`.whl`) is a pre-built distribution that pip installs directly. A source distribution (`.tar.gz`) contains source code and must be built during installation, which requires a working build environment. Providing a wheel makes installation faster and more reliable."
+    ]
+  },
+  {
+    "question": "Why does the tutorial advise against publishing an educational package to PyPI?",
+    "difficulty": "Medium",
+    "hints": [
+      "Consider names, maintenance, and the shared namespace.",
+      "Who is responsible for a published package?"
+    ],
+    "suggested_answers": [
+      "Publishing claims a global package name and creates an expectation of maintenance, documentation, and support. An educational project may not meet those expectations, and unnecessary packages add noise to PyPI. For practice, editable installs, Git installs, or a private index are better."
+    ]
+  },
+  {
+    "question": "What is `py.typed` and why is it included in the package?",
+    "difficulty": "Medium",
+    "hints": [
+      "It is an empty marker file.",
+      "What do type checkers do without it?"
+    ],
+    "suggested_answers": [
+      "`py.typed` is an empty marker file (PEP 561) telling type checkers that the package ships inline type hints. Without it, consumers running mypy may ignore the package's annotations. It is included via `[tool.setuptools.package-data]`."
+    ]
+  },
+  {
+    "question": "When should you use a relative import like `from ..layers import Dense`?",
+    "difficulty": "Medium",
+    "hints": [
+      "Where inside the package does it appear?",
+      "What happens if the top-level package is renamed?"
+    ],
+    "suggested_answers": [
+      "Use relative imports inside package modules to refer to sibling or parent subpackages, e.g. `from ..losses.crossentropy import ...` in `training/trainer.py`. They keep imports stable if the top-level package is renamed. Use absolute imports in examples and tests for clarity."
+    ]
+  },
+  {
+    "question": "What is the difference between `dependencies` and `[project.optional-dependencies]` in `pyproject.toml`?",
+    "difficulty": "Medium",
+    "hints": [
+      "Which one is installed by default with `pip install package`?",
+      "How is pytest installed when you are developing?"
+    ],
+    "suggested_answers": [
+      "`dependencies` are installed by default with the package, such as `numpy` and `pandas`. Optional dependencies are installed only on request, e.g. `pip install simple_nn_utseus[dev]` for pytest and linters. Optional groups keep the default install light."
+    ]
+  },
+  {
+    "question": "Why does the `tests/` directory contain an `__init__.py`?",
+    "difficulty": "Easy",
+    "hints": [
+      "What does an `__init__.py` do to a directory?",
+      "How does pytest import test modules?"
+    ],
+    "suggested_answers": [
+      "It marks `tests/` as a package so test modules can be imported unambiguously and pytest can discover them reliably, especially when test files share helper names. In many projects it is optional, but it prevents import collisions."
+    ]
+  },
+  {
+    "question": "Why does `pyproject.toml` list subpackages explicitly under `[tool.setuptools]`?",
+    "difficulty": "Medium",
+    "hints": [
+      "What happens if a subpackage is omitted from the list?",
+      "How does setuptools know which directories to include?"
+    ],
+    "suggested_answers": [
+      "Listing `packages` explicitly tells setuptools which directories to include, so every subpackage with an `__init__.py` is installed. Omitting a subpackage means its modules are missing after installation, causing `ModuleNotFoundError` at runtime. Automatic discovery can be used instead, but explicit listing is predictable."
+    ]
+  },
+  {
+    "question": "What does installing a package with pip do that simply having the source directory on `sys.path` does not?",
+    "difficulty": "Medium",
+    "hints": [
+      "Consider dependencies, version metadata, and scripts.",
+      "What does `importlib.metadata` report?"
+    ],
+    "suggested_answers": [
+      "pip installs the package into a managed environment, resolves and installs its dependencies, records version metadata usable by `importlib.metadata`, and makes it importable from any working directory. Adding a directory to `sys.path` does none of that and depends on the caller's path setup."
+    ]
+  }
+]

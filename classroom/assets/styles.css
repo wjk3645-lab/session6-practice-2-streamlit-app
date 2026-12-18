@@ -1,0 +1,50 @@
+:root {color-scheme:light;}
+.stApp {background:#f6f7f9; color:#192c39; font-family:'Avenir Next','Segoe UI',sans-serif;}
+[data-testid="stHeader"] {background:transparent;}
+.stMainBlockContainer {max-width:1200px; padding-top:2.6rem; padding-bottom:1.5rem;}
+[data-testid="stSidebar"] {background:#fff; border-right:1px solid #e4e9ed;}
+[data-testid="stSidebar"] > div {padding-top:2rem;}
+.sidebar-brand {font-size:1.5rem; font-weight:700; letter-spacing:-.06em; color:#163746;}
+.sidebar-brand span {color:#157a76; margin-right:.3rem;}
+.eyebrow {font-size:.73rem; font-weight:700; letter-spacing:.14em; color:#42616f;}
+.app-heading {font-size:1.14rem; font-weight:500; letter-spacing:-.025em; margin:.3rem 0 1.2rem;}
+.progress-label {display:flex; justify-content:space-between; color:#607381; font-size:.8rem; margin:.55rem 0 -.5rem;}
+.dot {padding:0 .6rem; color:#a0afb6;}
+[data-testid="stProgress"] {margin-bottom:1rem;}
+[data-testid="stProgress"] [role="progressbar"] > div {background:#157a76;}
+.st-key-question_card {background:white; border:1px solid #dfe6ec!important; border-top:4px solid #157a76!important; border-radius:18px!important; padding:1.7rem 2rem!important; box-shadow:0 7px 25px #162c3905;}
+.question-meta {display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;}
+.muted {color:#8b9ca6; padding-left:.3rem;}
+.badge {display:inline-block; border-radius:20px; padding:.24rem .7rem; font-size:.72rem; font-weight:600; margin-left:.4rem;}
+.difficulty-easy {color:#14675b; background:#e6f4ec;}
+.difficulty-medium {color:#855b17; background:#fff2d5;}
+.difficulty-hard {color:#9c4052; background:#fce8ed;}
+.status-badge {background:#f0f3f5; color:#60737f;}
+.st-key-question_text p, .st-key-question_text li {font-size:clamp(1.7rem,2.5vw,2.5rem); line-height:1.42; font-weight:600; letter-spacing:-.035em; color:#192c39; overflow-wrap:anywhere;}
+.st-key-question_text h1, .st-key-question_text h2, .st-key-question_text h3 {font-size:2.3rem;}
+.st-key-question_text code {font-size:.78em; color:#1b6968;}
+.st-key-question_text pre code {font-size:1rem;}
+.discussion-prompt {font-size:.79rem; color:#718693; margin-top:.75rem;}
+.st-key-student_card {background:#edf5f4; border:1px solid #d8e8e5!important; border-radius:15px!important; padding:1.2rem 1.6rem!important; margin-top:.4rem;}
+.student-name {font-size:clamp(1.5rem,2vw,2rem); color:#154b49; font-weight:600; letter-spacing:-.03em; line-height:1.25; margin:.5rem 0; overflow-wrap:anywhere;}
+.student-details {font-size:.78rem; color:#617d7c; margin-bottom:.25rem;}
+.student-details strong {font-weight:500; color:#315f61; margin-left:.35rem;}
+.stButton button {border-radius:9px; min-height:2.65rem; font-weight:500; border-color:#d9e2e8; color:#314d5d; background:white; transition:background .15s;}
+.stButton button:hover {border-color:#157a76; color:#157a76; background:#f5fbfa;}
+.stButton button[kind="primary"] {background:#157a76; border-color:#157a76; color:white;}
+.stButton button[kind="primary"]:hover {background:#106561; color:white;}
+.stButton button:disabled {opacity:.45;}
+.st-key-materials {margin-top:1.25rem;}
+.st-key-suggested_answers {background:#fffbef; border-color:#ede2bd!important;}
+hr {border-color:#e3e9ed;}
+[data-testid="stCaptionContainer"] {color:#71828c;}
+[data-testid="stRadio"] label {font-size:.82rem;}
+@media (max-width:700px) {
+  .stMainBlockContainer {padding:1.2rem 1rem;}
+  .st-key-question_card {padding:1.15rem!important;}
+  .st-key-student_card {padding:1.1rem!important;}
+  .question-meta {align-items:flex-start;}
+  .badge {padding:.2rem .45rem; font-size:.65rem;}
+  .student-details {line-height:1.7;}
+  .stButton button p {font-size:.8rem;}
+}
